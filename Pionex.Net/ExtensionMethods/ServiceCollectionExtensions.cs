@@ -15,6 +15,7 @@ using Pionex.Net.Interfaces;
 using Pionex.Net.Interfaces.Clients;
 using Pionex.Net.Objects.Options;
 using Pionex.Net.SymbolOrderBooks;
+using CryptoExchange.Net.OrderBook.V2.Interfaces;
 
 namespace Microsoft.Extensions.DependencyInjection
 {
@@ -75,6 +76,7 @@ namespace Microsoft.Extensions.DependencyInjection
             }).SetHandlerLifetime(Timeout.InfiniteTimeSpan);
             services.Add(new ServiceDescriptor(typeof(IPionexSocketClient), x => { return new PionexSocketClient(x.GetRequiredService<IOptions<PionexSocketOptions>>(), x.GetRequiredService<ILoggerFactory>()); }, socketClientLifeTime ?? ServiceLifetime.Singleton));
 
+            services.AddTransient<IClientOrderBookFactory, PionexClientOrderBookFactory>();
             services.AddTransient<IPionexOrderBookFactory, PionexOrderBookFactory>();
             services.AddTransient<ITrackerFactory, PionexTrackerFactory>();
             services.AddTransient<IPionexTrackerFactory, PionexTrackerFactory>();

@@ -18,7 +18,7 @@ namespace Pionex.Net.Clients.SpotApi
     {
         #region Subscribe Order Book
 
-        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, [1, 5, 10, 20, 50, 100]);
+        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, [1, 5, 10, 20, 50, 100], false);
         public async Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(SubscribeOrderBookRequest request, Action<DataEvent<SharedOrderBook>> handler, CancellationToken ct)
         {
             var validationError = SubscribeOrderBookOptions.ValidateRequest(request, this);
@@ -28,7 +28,7 @@ namespace Pionex.Net.Clients.SpotApi
             var symbol = request.SymbolName(FormatSymbol);
             var result = await _api.SubscribeToOrderBookUpdatesAsync(
                 symbol,
-                request.Limit ?? 20, 
+                request.Limit ?? 100, 
                 update => handler(update.ToType(new SharedOrderBook(SharedQuantityType.BaseAsset, null, update.Data.Asks, update.Data.Bids))), ct).ConfigureAwait(false);
 
             return result;
